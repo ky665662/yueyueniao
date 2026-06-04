@@ -4,7 +4,7 @@ const { generateId } = require('../../utils/id');
 Page({
   data: {
     studentId: '', student: null,
-    videoPath: '', cloudFileID: '', title: '', desc: '',
+    videoPath: '', poster: '', cloudFileID: '', title: '', desc: '',
     uploading: false, uploadErr: '', submitting: false,
   },
 
@@ -51,7 +51,25 @@ Page({
         wx.cloud.getTempFileURL({
           fileList: [res.fileID],
           success(r) {
-            that.setData({ uploading: false, cloudFileID: res.fileID, videoPath: r.fileList[0].tempFileURL });
+            // 获取视频缩略图
+            wx.getVideoInfo({
+              src: r.fileList[0].tempFileURL,
+              success(videoInfo) {
+                that.setData({ 
+                  uploading: false, 
+                  cloudFileID: res.fileID, 
+                  videoPath: r.fileList[0].tempFileURL,
+                  poster: videoInfo.thumbImage // 自动生成缩略图
+                });
+              },
+              fail() {
+                that.setData({ 
+                  uploading: false, 
+                  cloudFileID: res.fileID, 
+                  videoPath: r.fileList[0].tempFileURL
+                });
+              }
+            });
             wx.showToast({ title: '上传成功', icon: 'success' });
           },
           fail() {
@@ -70,6 +88,11 @@ Page({
   onTitle(e) { this.setData({ title: e.detail.value }); },
   onDesc(e) { this.setData({ desc: e.detail.value }); },
 
+  onVideoErr(e) {
+    wx.showToast({ title: '视频加载失败', icon: 'none' });
+    console.error('Video error:', e);
+  },
+
   async submit() {
     if (!this.data.cloudFileID) { wx.showToast({ title: '请先选择视频', icon: 'none' }); return; }
     if (!this.data.title.trim()) { wx.showToast({ title: '请填写标题', icon: 'none' }); return; }
@@ -83,5 +106,5 @@ Page({
     setTimeout(() => wx.navigateBack(), 1200);
   },
 
-  reset() { this.setData({ videoPath: '', cloudFileID: '', title: '', desc: '', uploading: false, uploadErr: '', submitting: false }); },
+  reset() { this.setData({ videoPath: '', poster: '', cloudFileID: '', title: '', desc: '', uploading: false, uploadErr: '', submitting: false }); },
 });
