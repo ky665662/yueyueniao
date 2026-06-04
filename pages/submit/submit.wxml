@@ -34,12 +34,11 @@
   <block wx:if="{{videoPath && !uploading}}">
     <video
       src="{{videoPath}}"
-      poster="{{thumbPath}}"
+      poster="{{poster}}"
       style="width:100%;height:420rpx;background:#000;border-radius:12rpx;"
-      controls
+      controls="{{true}}"
       show-center-play-btn="{{true}}"
       enable-progress-gesture="{{true}}"
-      object-fit="contain"
       custom-cache="{{false}}"
       initial-time="0"
       binderror="onVideoErr"
