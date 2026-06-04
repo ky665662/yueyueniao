@@ -1,0 +1,138 @@
+/* ══════════════════════════════════════
+   音乐作业打卡 · 马卡龙卡纸风格
+   暖黄绿柔和渐变 + 圆角描边卡纸
+   ══════════════════════════════════════ */
+
+page {
+  --green: #A8C080;
+  --green-soft: #E2ECD0;
+  --cream: #FDF0D5;
+  --cream-light: #FFF8EB;
+  --card: #FFFDF7;
+  --card-border: #D8CCB4;
+  --card-shadow: 0 4rpx 20rpx rgba(120,100,60,0.06);
+  --card-shadow-md: 0 6rpx 28rpx rgba(120,100,60,0.10);
+  --gold: #F0C060;
+  --gold-light: #FFF6E5;
+  --accent: #E8987A;
+  --text: #5D5A4E;
+  --text-mid: #8A8575;
+  --text-light: #B5B0A0;
+  --border: #E8E0D0;
+  --radius-sm: 20rpx;
+  --radius: 28rpx;
+  --radius-lg: 48rpx;
+  --bg-start: #F2F6E8;
+  --bg-end: #FDF8F0;
+
+  font-family: -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;
+  font-size: 28rpx;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  background-attachment: fixed;
+  box-sizing: border-box;
+}
+
+/* ══════════ 卡片 · 卡纸质感 ══════════ */
+.card {
+  background: var(--card);
+  border: 2rpx solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--card-shadow);
+}
+
+/* ══════════ 按钮 ══════════ */
+.btn-primary {
+  background: var(--cream);
+  color: var(--text);
+  border: 2rpx solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 24rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(120,100,60,0.10);
+}
+.btn-primary:active { transform: scale(0.96); background: #FCE8C0; }
+.btn-primary[disabled] { opacity: 0.4; transform: none; }
+
+.btn-outline {
+  background: var(--card);
+  color: var(--text-mid);
+  border: 2rpx solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 22rpx 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+}
+.btn-outline:active { background: var(--green-soft); }
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 24rpx 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+}
+.btn-accent:active { transform: scale(0.96); }
+.btn-sm { padding: 14rpx 32rpx; font-size: 26rpx; }
+
+/* ══════════ 输入框 ══════════ */
+.input-field {
+  width: 100%;
+  padding: 24rpx 28rpx;
+  border: 2rpx solid var(--card-border);
+  border-radius: var(--radius-sm);
+  font-size: 30rpx;
+  background: #FFFEF9;
+  color: var(--text);
+  box-sizing: border-box;
+}
+.input-field:focus { border-color: var(--green); }
+
+/* ══════════ 标签 ══════════ */
+.tag { display:inline-flex;align-items:center;padding:6rpx 18rpx;border-radius:40rpx;font-size:22rpx;font-weight:500; }
+.tag-demo { background:var(--green-soft);color:#6B8B3A; }
+.tag-rated { background:var(--gold-light);color:#C8960C; }
+.tag-unrated { background:#F8F5F0;color:var(--text-light); }
+
+/* ══════════ 头像 ══════════ */
+.avatar-circle {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.avatar-cartoon {
+  border:3rpx solid var(--card-border);
+  box-shadow:0 4rpx 12rpx rgba(120,100,60,0.10);
+}
+
+/* ══════════ 工具类 ══════════ */
+.flex-1 { flex:1; min-width:0; }
+.text-primary { color:var(--green); }
+.text-gold { color:var(--gold); }
+.text-light { color:var(--text-light); }
+.text-xs { font-size:22rpx; }
+.text-sm { font-size:26rpx; }
+.text-base { font-size:28rpx; }
+.mt-16 { margin-top:16rpx; }
+.mt-24 { margin-top:24rpx; }
+.mb-16 { margin-bottom:16rpx; }
+
+.empty-state { display:flex;flex-direction:column;align-items:center;padding:100rpx 40rpx; }
+.empty-state .icon { font-size:80rpx;margin-bottom:20rpx; }
+.empty-state .title { font-size:30rpx;color:var(--text);font-weight:600;margin-bottom:10rpx; }
+.empty-state .desc { font-size:26rpx;color:var(--text-light);text-align:center; }
+
+@keyframes slide-up { from{transform:translateY(40rpx);opacity:0} to{transform:translateY(0);opacity:1} }
+.slide-up { animation:slide-up 0.4s ease-out; }

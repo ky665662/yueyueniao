@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "homework-card": "/components/homework-card/homework-card"
+  },
+  "navigationBarTitleText": "学生详情"
+}

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "video-player": "/components/video-player/video-player",
+    "star-rating": "/components/star-rating/star-rating",
+    "celebration": "/components/celebration/celebration"
+  },
+  "navigationBarTitleText": "作业详情"
+}

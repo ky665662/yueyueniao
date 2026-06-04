@@ -1,0 +1,27 @@
+.page { padding:24rpx;padding-bottom:140rpx; }
+.role-bar { display:flex;align-items:center;justify-content:space-between;margin-bottom:20rpx; }
+.role-badge { font-size:26rpx;color:#6B8B3A;font-weight:600;background:var(--green-soft);padding:8rpx 20rpx;border-radius:40rpx;border:1rpx solid #C8D8A8; }
+.logout-btn { font-size:24rpx;color:var(--text-light);padding:8rpx 16rpx; }
+.upload-bar { margin-bottom:20rpx; }
+.upload-form { margin-bottom:24rpx; }
+.pick-area { border:3rpx dashed #D8CCB4;border-radius:24rpx;padding:60rpx 40rpx;display:flex;flex-direction:column;align-items:center;gap:12rpx;background:var(--card); }
+.pick-icon { font-size:72rpx; }
+.pick-text { font-size:28rpx;color:var(--text-mid);font-weight:600; }
+.upload-preview { width:100%;height:400rpx;border-radius:20rpx;background:#000; }
+.form-actions { display:flex;gap:16rpx; }
+.form-actions button { flex:1; }
+.demo-item { overflow:hidden; }
+.demo-header { display:flex;align-items:flex-start;gap:20rpx; }
+.demo-title-row { display:flex;align-items:center;gap:12rpx; }
+.demo-title { font-size:30rpx;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280rpx; }
+.demo-desc { font-size:24rpx;color:var(--text-mid);margin-top:6rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block; }
+.demo-meta { display:flex;gap:16rpx;margin-top:10rpx;font-size:22rpx;color:var(--text-light); }
+.expand-arrow { font-size:32rpx;color:var(--text-light);transition:transform 0.3s;flex-shrink:0; }
+.expand-arrow.open { transform:rotate(180deg);color:var(--green); }
+.demo-body { border-top:1rpx solid #F0ECE0;margin-top:20rpx;padding-top:20rpx; }
+.demo-video { width:100%;height:400rpx;border-radius:20rpx;background:#000; }
+.comment-box { background:var(--green-soft);border-radius:16rpx;padding:16rpx 20rpx;margin-top:16rpx;font-size:26rpx;color:var(--text-mid); }
+.demo-actions { display:flex;justify-content:flex-end;margin-top:16rpx; }
+.action-del { font-size:24rpx;color:var(--text-light);padding:8rpx 16rpx; }
+.mt-24 { margin-top:24rpx; }
+.mt-16 { margin-top:16rpx; }

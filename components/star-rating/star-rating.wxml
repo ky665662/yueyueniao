@@ -1,0 +1,13 @@
+<view class="star-rating">
+  <view class="stars {{size}}">
+    <text
+      wx:for="{{stars}}"
+      wx:key="*this"
+      class="star {{(hoverRating || rating) >= item ? 'filled' : ''}} {{animatingStar === item ? 'star-pop' : ''}} {{readonly ? '' : 'tappable'}}"
+      data-star="{{item}}"
+      bindtap="onTapStar"
+    >{{(hoverRating || rating) >= item ? '★' : '☆'}}</text>
+  </view>
+  <text wx:if="{{!readonly && (hoverRating || rating)}}" class="label">{{labels[hoverRating || rating]}}</text>
+  <text wx:if="{{readonly && rating}}" class="label readonly">{{rating}} / 5 星</text>
+</view>

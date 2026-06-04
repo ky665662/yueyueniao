@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/demo/demo",
+    "pages/student/student",
+    "pages/submit/submit",
+    "pages/homework/homework"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#6C5CE7",
+    "navigationBarTitleText": "音乐作业打卡",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#6C5CE7",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "🏠 首页" },
+      { "pagePath": "pages/demo/demo", "text": "⭐ 示范" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

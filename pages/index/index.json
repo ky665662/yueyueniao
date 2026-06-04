@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "student-card": "/components/student-card/student-card"
+  },
+  "navigationBarTitleText": "音乐作业打卡"
+}

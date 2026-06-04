@@ -1,0 +1,9 @@
+.celebration-overlay { position:fixed;inset:0;z-index:999;pointer-events:none;display:flex;align-items:center;justify-content:center; }
+.particle { position:absolute;animation:float-up 1.5s ease-out forwards;opacity:0; }
+.center-text { display:flex;flex-direction:column;align-items:center;gap:12rpx;animation:slide-up 0.4s ease-out;z-index:1000; }
+.twinkle-star { font-size:80rpx;animation:twinkle 0.8s ease-in-out infinite; }
+.celebration-overlay .title { font-size:52rpx;font-weight:800;color:#6B8B3A; }
+.celebration-overlay .subtitle { font-size:30rpx;color:#8A8575;font-weight:500; }
+@keyframes float-up { 0%{transform:translateY(0) scale(1);opacity:1} 100%{transform:translateY(-400rpx) scale(0.3);opacity:0} }
+@keyframes twinkle { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.5} }
+@keyframes slide-up { from{transform:translateY(60rpx);opacity:0} to{transform:translateY(0);opacity:1} }

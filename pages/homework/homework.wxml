@@ -1,0 +1,77 @@
+<view class="page">
+  <block wx:if="{{homework}}">
+    <!-- Video player -->
+    <video-player src="{{homework.videoPath}}" />
+
+    <!-- Info card -->
+    <view class="card">
+      <view class="info-header">
+        <view class="flex-1">
+          <text class="hw-title">{{homework.title}}</text>
+          <view wx:if="{{student}}" class="student-row">
+            <view class="avatar-circle" style="width:40rpx;height:40rpx;font-size:20rpx;background:{{student.avatarColor}};">
+              {{student.name}}
+            </view>
+            <text class="text-sm text-light">{{student.name}}</text>
+          </view>
+        </view>
+        <view class="tags">
+          <text wx:if="{{homework.isDemo}}" class="tag tag-demo">示范</text>
+          <text wx:if="{{homework.rating}}" class="tag tag-rated">{{homework.rating}} ★</text>
+          <text wx:elif="{{!homework.rating && isTeacher}}" class="tag tag-unrated">待评分</text>
+        </view>
+      </view>
+
+      <text wx:if="{{homework.description}}" class="hw-desc">{{homework.description}}</text>
+
+      <view class="time-row">
+        <text>提交于 {{homework.createdAtStr}}</text>
+        <text wx:if="{{homework.ratedAtStr}}">评分于 {{homework.ratedAtStr}}</text>
+      </view>
+    </view>
+
+    <!-- Rating section (only for teachers and unrated homeworks) -->
+    <view wx:if="{{isTeacher}}" class="card rating-section">
+      <text class="section-label">{{homework.rating ? '评分结果' : '给作业评分'}}</text>
+      <star-rating
+        rating="{{homework.rating}}"
+        readonly="{{false}}"
+        size="lg"
+        bind:rate="onRate"
+      />
+    </view>
+
+    <!-- Show rating read-only for students -->
+    <view wx:elif="{{homework.rating}}" class="card rating-section">
+      <text class="section-label">评分结果</text>
+      <star-rating rating="{{homework.rating}}" readonly="{{true}}" size="lg" />
+    </view>
+
+    <!-- Comment section -->
+    <view class="card">
+      <text class="section-label">评语</text>
+      <block wx:if="{{isTeacher}}">
+        <view class="comment-row">
+          <input
+            class="input-field"
+            placeholder="添加评语..."
+            value="{{comment}}"
+            bindinput="onCommentInput"
+            maxlength="100"
+          />
+          <button class="btn-outline btn-sm" bindtap="saveComment">保存</button>
+        </view>
+      </block>
+      <text wx:if="{{homework.comment}}" class="saved-comment">💬 {{homework.comment}}</text>
+      <text wx:elif="{{!isTeacher && !homework.comment}}" class="no-comment">暂无评语</text>
+    </view>
+
+    <!-- Actions -->
+    <view class="actions">
+      <button class="btn-outline" bindtap="deleteHomework">🗑 删除作业</button>
+    </view>
+
+    <!-- Celebration -->
+    <celebration show="{{showCelebration}}" bind:complete="onCelebrationComplete" />
+  </block>
+</view>

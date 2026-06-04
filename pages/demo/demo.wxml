@@ -1,0 +1,72 @@
+<view class="page">
+  <!-- Role bar -->
+  <view class="role-bar">
+    <text class="role-badge">{{isTeacher ? '👩‍🏫 老师' : '🎒 学生'}}</text>
+    <text class="logout-btn" bindtap="logout">切换身份</text>
+  </view>
+
+  <!-- Upload button (teacher only) -->
+  <view wx:if="{{isTeacher}}" class="upload-bar">
+    <button class="btn-primary btn-sm" bindtap="toggleUpload">
+      {{showUpload ? '取消' : '+ 上传示范视频'}}
+    </button>
+  </view>
+
+  <!-- Upload form -->
+  <view wx:if="{{showUpload}}" class="card upload-form slide-up">
+    <block wx:if="{{!demoVideoPath}}">
+      <view class="pick-area" bindtap="pickDemoVideo">
+        <text class="pick-icon">📹</text>
+        <text class="pick-text">点击拍摄或选择视频</text>
+      </view>
+    </block>
+    <block wx:else>
+      <video style="width:100%;height:400rpx;background:#000;" src="{{demoVideoPath}}" controls show-center-play-btn="{{true}}" show-play-btn="{{true}}" object-fit="contain" />
+      <input class="input-field mt-24" placeholder="示范视频标题 *" value="{{demoTitle}}" bindinput="onDemoTitleInput" maxlength="50" />
+      <textarea class="input-field textarea mt-16" placeholder="示范说明（可选）" value="{{demoDesc}}" bindinput="onDemoDescInput" maxlength="200" />
+      <view class="form-actions mt-24">
+        <button class="btn-outline btn-sm" bindtap="toggleUpload">取消</button>
+        <button class="btn-primary btn-sm" bindtap="submitDemo" disabled="{{uploading}}">{{uploading ? '上传中...' : '上传'}}</button>
+      </view>
+    </block>
+  </view>
+
+  <!-- Empty state -->
+  <view wx:if="{{demos.length === 0 && !showUpload}}" class="empty-state">
+    <text class="icon">⭐</text>
+    <text class="title">暂无示范作业</text>
+    <text class="desc">{{isTeacher ? '点击上方按钮上传示范视频' : '等待老师上传示范视频'}}</text>
+  </view>
+
+  <!-- Demo list -->
+  <view wx:for="{{demos}}" wx:key="id" class="demo-item card">
+    <view class="demo-header" data-id="{{item.id}}" bindtap="toggleExpand">
+      <view class="avatar-circle" style="width:72rpx;height:72rpx;font-size:28rpx;background:{{item.studentColor}};">
+        {{item.studentInitial}}
+      </view>
+      <view class="flex-1">
+        <view class="demo-title-row">
+          <text class="demo-title">{{item.title}}</text>
+          <text class="tag tag-demo">示范</text>
+        </view>
+        <text wx:if="{{item.description}}" class="demo-desc">{{item.description}}</text>
+        <view class="demo-meta">
+          <text>{{item.studentName}}</text>
+          <text>{{item.timeText}}</text>
+        </view>
+      </view>
+      <text class="expand-arrow {{expandedId === item.id ? 'open' : ''}}">▾</text>
+    </view>
+
+    <!-- Expanded video -->
+    <view wx:if="{{expandedId === item.id}}" class="demo-body slide-up">
+      <video style="width:100%;height:400rpx;background:#000;" src="{{item.videoPath}}" controls show-center-play-btn="{{true}}" show-play-btn="{{true}}" object-fit="contain" />
+      <view wx:if="{{item.comment}}" class="comment-box">
+        <text>💬 {{item.comment}}</text>
+      </view>
+      <view wx:if="{{isTeacher}}" class="demo-actions">
+        <text class="action-del" data-id="{{item.id}}" bindtap="onDelete">删除</text>
+      </view>
+    </view>
+  </view>
+</view>

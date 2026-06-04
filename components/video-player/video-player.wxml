@@ -1,0 +1,19 @@
+<view class="video-container">
+  <video
+    id="video-player"
+    style="width:100%;height:400rpx;background:#000;"
+    src="{{src}}"
+    poster="{{poster}}"
+    controls
+    show-center-play-btn="{{true}}"
+    show-play-btn="{{true}}"
+    enable-progress-gesture="{{true}}"
+    object-fit="contain"
+    bindplay="onPlay"
+    bindpause="onPause"
+    bindended="onEnd"
+    bindtimeupdate="onTimeUpdate"
+    binderror="onError"
+    play-btn-position="center"
+  />
+</view>

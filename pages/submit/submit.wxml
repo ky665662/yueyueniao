@@ -1,0 +1,65 @@
+<scroll-view scroll-y class="pg">
+
+  <!-- ═══ 未选视频 ═══ -->
+  <block wx:if="{{!videoPath && !uploading}}">
+    <view class="up-box">
+      <view class="up-card" bindtap="pickVideo">
+        <text class="up-icon">📤</text>
+        <text class="up-tt">选择演奏视频</text>
+        <text class="up-sub">从手机相册中选择</text>
+        <text class="up-hint">MP4格式，最长5分钟，最大500MB</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ═══ 上传中 ═══ -->
+  <block wx:if="{{uploading}}">
+    <view class="load">
+      <view class="load-spin"></view>
+      <text class="load-t">正在上传视频...</text>
+
+      <view wx:if="{{uploadPercent > 0}}" class="pct-wrap">
+        <view class="pct-bar">
+          <view class="pct-inner" style="width:{{uploadPercent}}%;"></view>
+        </view>
+        <text class="pct-num">{{uploadPercent}}%</text>
+      </view>
+
+      <text wx:if="{{uploadErr}}" class="up-err">{{uploadErr}}</text>
+      <button wx:if="{{uploadErr}}" class="btn-primary" style="margin-top:24rpx;" bindtap="reset">重新选择</button>
+    </view>
+  </block>
+
+  <!-- ═══ 预览+提交 ═══ -->
+  <block wx:if="{{videoPath && !uploading}}">
+    <video
+      src="{{videoPath}}"
+      poster="{{thumbPath}}"
+      style="width:100%;height:420rpx;background:#000;border-radius:12rpx;"
+      controls
+      show-center-play-btn="{{true}}"
+      enable-progress-gesture="{{true}}"
+      object-fit="contain"
+      custom-cache="{{false}}"
+      initial-time="0"
+      binderror="onVideoErr"
+    />
+
+    <view class="fm">
+      <view class="fm-lb">作业标题 <text style="color:#FF6B6B;">*</text></view>
+      <input class="fm-ipt" placeholder="例如：小星星练习曲" value="{{title}}" bindinput="onTitle" maxlength="50" focus="{{true}}" />
+
+      <view class="fm-lb">练习描述（选填）</view>
+      <textarea class="fm-ipt fm-ta" placeholder="说说这次练习的感受..." value="{{desc}}" bindinput="onDesc" maxlength="200" />
+      <view class="fm-c">{{desc.length}}/200</view>
+
+      <view class="fm-btns">
+        <button class="btn-outline" bindtap="reset">重选</button>
+        <button class="btn-primary" bindtap="submit" disabled="{{submitting || !title}}">
+          {{submitting ? '提交中...' : '📤 提交作业'}}
+        </button>
+      </view>
+    </view>
+  </block>
+
+</scroll-view>

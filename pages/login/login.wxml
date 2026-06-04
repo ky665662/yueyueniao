@@ -1,0 +1,81 @@
+<scroll-view scroll-y class="login-page">
+  <view class="logo-area">
+    <text class="logo-icon">🎵</text>
+    <text class="logo-title">音乐作业打卡</text>
+  </view>
+
+  <!-- Q版卡通装饰 -->
+  <view class="login-mascot">
+    <text>🎻</text><text>🎹</text><text>🥁</text><text>🎷</text><text>🎸</text>
+  </view>
+
+  <!-- ═══ 选择身份 ═══ -->
+  <block wx:if="{{mode === ''}}">
+    <text class="hint-text">请选择你的身份</text>
+    <view class="role-cards">
+      <view class="role-card teacher" bindtap="showTeacherLogin">
+        <text class="role-icon">👩‍🏫</text>
+        <text class="role-name">我是老师</text>
+        <text class="role-desc">查看作业 · 评分点评 · 管理学生</text>
+      </view>
+      <view class="role-card student" bindtap="showStudentLogin">
+        <text class="role-icon">🎒</text>
+        <text class="role-name">我是学生</text>
+        <text class="role-desc">提交作业 · 查看示范 · 查看评分</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ═══ 老师登录 ═══ -->
+  <block wx:if="{{mode === 'teacher'}}">
+    <view class="login-form slide-up">
+      <view class="back-btn" bindtap="backToChoice">← 返回选择</view>
+      <text class="form-title">老师登录</text>
+      <text class="form-sub">请输入管理密码</text>
+
+      <view class="input-group">
+        <text class="input-label">密 码</text>
+        <input
+          class="big-input"
+          type="number"
+          password
+          maxlength="6"
+          placeholder="输入密码"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+          bindconfirm="teacherLogin"
+          focus="{{true}}"
+        />
+      </view>
+
+      <text wx:if="{{error}}" class="error-text">{{error}}</text>
+
+      <button class="btn-primary full-btn" bindtap="teacherLogin">登 录</button>
+    </view>
+  </block>
+
+  <!-- ═══ 学生登录 ═══ -->
+  <block wx:if="{{mode === 'student'}}">
+    <view class="login-form slide-up">
+      <view class="back-btn" bindtap="backToChoice">← 返回选择</view>
+      <text class="form-title">学生登录</text>
+      <text class="form-sub">请输入老师给你的账号和密码</text>
+
+      <view class="input-group">
+        <text class="input-label">账 号</text>
+        <input class="big-input" type="number" maxlength="4" placeholder="4位数字" value="{{account}}" bindinput="onAccountInput" focus="{{true}}" />
+      </view>
+
+      <view class="input-group">
+        <text class="input-label">密 码</text>
+        <input class="big-input" type="number" maxlength="4" password placeholder="4位数字" value="{{password}}" bindinput="onPasswordInput" bindconfirm="studentLogin" />
+      </view>
+
+      <text wx:if="{{error}}" class="error-text">{{error}}</text>
+
+      <button class="btn-primary full-btn" bindtap="studentLogin" loading="{{logging}}">{{logging ? '登录中' : '登 录'}}</button>
+
+      <text class="demo-hint">示例：小明 账号 1001 密码 1111</text>
+    </view>
+  </block>
+</scroll-view>

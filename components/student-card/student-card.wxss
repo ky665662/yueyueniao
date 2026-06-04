@@ -1,0 +1,26 @@
+.card {
+  position:relative;background:var(--card);border:2rpx solid var(--card-border);
+  border-radius:var(--radius);padding:24rpx;margin-bottom:16rpx;
+  box-shadow:var(--card-shadow);display:flex;align-items:center;gap:16rpx;
+}
+.card:active { box-shadow:var(--card-shadow-md);transform:scale(0.98); }
+.flex-1 { flex:1;min-width:0; }
+.name {
+  font-size:30rpx;font-weight:700;color:var(--text);
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280rpx;
+}
+.stats-row { display:flex;flex-wrap:wrap;gap:14rpx;margin-top:8rpx; }
+.stat { font-size:22rpx;color:var(--text-light);white-space:nowrap; }
+.star-color { color:var(--gold); }
+.perfect-badge { display:flex;flex-direction:column;align-items:center;flex-shrink:0; }
+.trophy { font-size:36rpx; }
+.perfect-badge .count { font-size:20rpx;color:var(--gold);font-weight:700; }
+.arrow { font-size:36rpx;color:var(--text-light);flex-shrink:0; }
+
+/* 卡通圆形头像 - 组件内完整定义（样式隔离） */
+.avatar-circle {
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;width:100rpx;height:100rpx;font-size:44rpx;
+  border:3rpx solid #D8CCB4;box-shadow:0 4rpx 12rpx rgba(120,100,60,0.10);
+}
+.avatar-circle text { line-height:1; }

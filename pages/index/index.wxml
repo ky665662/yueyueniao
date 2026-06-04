@@ -1,0 +1,96 @@
+<view class="page">
+  <!-- Role bar -->
+  <view class="role-bar">
+    <text class="role-badge">{{roleName}}</text>
+    <text class="logout-btn" bindtap="logout">切换身份</text>
+  </view>
+
+  <!-- Stats cards -->
+  <view class="stats-row">
+    <view class="stat-card stat-green">
+      <text class="stat-num">{{stats.totalHomeworks}}</text>
+      <text class="stat-label">总作业</text>
+    </view>
+    <view class="stat-card stat-gold">
+      <text class="stat-num">{{stats.ratedCount}}</text>
+      <text class="stat-label">已评分</text>
+    </view>
+    <view class="stat-card stat-accent">
+      <text class="stat-num">{{stats.avgRating || '-'}}</text>
+      <text class="stat-label">平均分</text>
+    </view>
+  </view>
+
+  <!-- Header -->
+  <view class="section-header">
+    <text class="section-title">学生 <text class="count">({{students.length}}人)</text></text>
+    <button class="btn-sm btn-primary" bindtap="toggleAdd">{{showAdd ? '取消' : '+ 添加学生'}}</button>
+  </view>
+
+  <!-- Add form -->
+  <view wx:if="{{showAdd}}" class="card add-form slide-up">
+    <view class="add-form-top">
+      <view class="avatar-circle" style="width:100rpx;height:100rpx;font-size:44rpx;background:#FFD5C2;border:3rpx solid #D8CCB4;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4rpx 12rpx rgba(120,100,60,0.10);">
+        <text>{{newAvatarEmoji || '🎵'}}</text>
+      </view>
+      <input
+        style="flex:1;height:100rpx;font-size:40rpx;padding:0 28rpx;color:#4A4458;background:#FFFEFB;border:2rpx solid #E8E0F5;border-radius:20rpx;min-width:0;"
+        placeholder="输入学生姓名"
+        placeholder-style="color:#D5C8E8;font-size:36rpx;"
+        value="{{newName}}"
+        bindinput="onNameInput"
+        maxlength="20"
+        focus="{{true}}"
+        bindconfirm="addStudent"
+      />
+    </view>
+    <button class="btn-primary" style="width:100%;margin-top:20rpx;padding:26rpx 0;font-size:34rpx;" bindtap="addStudent">添 加</button>
+  </view>
+
+  <!-- Student list -->
+  <block wx:if="{{!loading}}">
+    <view wx:if="{{students.length === 0}}" class="empty-state">
+      <text class="icon">🎵</text>
+      <text class="title">还没有学生</text>
+      <text class="desc">点击上方按钮添加第一个学生吧！</text>
+    </view>
+
+    <student-card
+      wx:for="{{students}}"
+      wx:key="id"
+      student="{{item}}"
+      stats="{{item.stats}}"
+      bind:tap="onStudentTap"
+      bind:delete="onStudentDelete"
+    />
+  </block>
+
+  <view wx:if="{{loading}}" class="empty-state">
+    <text>加载中...</text>
+  </view>
+
+  <!-- ─── Credential popup ─────────────────────────── -->
+  <view wx:if="{{showCredential}}" class="popup-overlay" bindtap="closeCredential">
+    <view class="popup-card" catchtap="">
+      <text class="popup-icon">✅</text>
+      <text class="popup-title">学生添加成功</text>
+      <text class="popup-name">{{newStudentName}}</text>
+
+      <view class="credential-box">
+        <view class="cred-row">
+          <text class="cred-label">账号</text>
+          <text class="cred-value">{{newStudentAccount}}</text>
+        </view>
+        <view class="cred-divider"></view>
+        <view class="cred-row">
+          <text class="cred-label">密码</text>
+          <text class="cred-value">{{newStudentPassword}}</text>
+        </view>
+      </view>
+
+      <text class="popup-warn">⚠️ 请截图或记下账号密码，关闭后不可找回</text>
+
+      <button class="btn-primary popup-btn" bindtap="closeCredential">我知道了</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,22 @@
+<view class="card" bindtap="onTap" bindlongpress="onLongPress">
+  <!-- 圆形卡通头像 -->
+  <view class="avatar-circle" style="background-color: {{student.avatarColor || '#FFD5C2'}};">
+    <text>{{student.avatarEmoji || '🎵'}}</text>
+  </view>
+
+  <view class="flex-1" style="min-width: 0;">
+    <text class="name">{{student.name}}</text>
+    <view class="stats-row">
+      <text class="stat">作业 {{stats.totalHomeworks || 0}}</text>
+      <text wx:if="{{stats.averageRating > 0}}" class="stat star-color">★ {{stats.averageRating}}</text>
+      <text wx:if="{{stats.lastSubmitTime}}" class="stat">{{timeText}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{stats.perfectScores > 0}}" class="perfect-badge">
+    <text class="trophy">🏆</text>
+    <text class="count">×{{stats.perfectScores}}</text>
+  </view>
+
+  <text class="arrow">›</text>
+</view>

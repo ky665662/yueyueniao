@@ -1,0 +1,16 @@
+<view wx:if="{{visible}}" class="celebration-overlay">
+  <!-- Floating particles -->
+  <view
+    wx:for="{{particles}}"
+    wx:key="id"
+    class="particle"
+    style="left: {{item.left}}%; top: {{item.top}}%; animation-delay: {{item.delay}}s; animation-duration: {{item.duration}}s; font-size: {{item.size}}rpx;"
+  >{{item.emoji}}</view>
+
+  <!-- Center text -->
+  <view class="center-text">
+    <text class="twinkle-star">🌟</text>
+    <text class="title">满分作业！</text>
+    <text class="subtitle">太棒了！继续加油！🎉</text>
+  </view>
+</view>

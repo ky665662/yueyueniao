@@ -1,0 +1,52 @@
+<view class="card" bindtap="onTap">
+  <!-- Video thumbnail -->
+  <view class="thumb">
+    <video
+      class="thumb-video"
+      src="{{homework.videoPath}}"
+      muted
+      object-fit="cover"
+      show-center-play-btn="{{false}}"
+      show-play-btn="{{false}}"
+    />
+    <view class="thumb-tags">
+      <text wx:if="{{homework.isDemo}}" class="tag tag-demo">示范</text>
+      <text wx:if="{{homework.rating}}" class="tag tag-rated">{{homework.rating}} ★</text>
+    </view>
+    <view class="play-overlay">
+      <view class="play-icon"><text>▶</text></view>
+    </view>
+  </view>
+
+  <!-- Info -->
+  <view class="info-row">
+    <view class="flex-1">
+      <text class="title">{{homework.title}}</text>
+      <text wx:if="{{homework.description}}" class="desc">{{homework.description}}</text>
+      <view class="meta">
+        <view wx:if="{{student}}" class="student-dot" style="background-color: {{student.avatarColor}};">{{studentEmoji}}</view>
+        <text class="time">{{timeText}}</text>
+      </view>
+    </view>
+
+    <!-- Rating display -->
+    <view wx:if="{{homework.rating}}" class="rating-area">
+      <text class="rated-stars">
+        <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="mini-star {{homework.rating >= item ? 'on' : ''}}">{{homework.rating >= item ? '★' : '☆'}}</text>
+      </text>
+    </view>
+    <!-- Quick-rate button: only show for teachers on unrated homework -->
+    <view wx:elif="{{isTeacher}}" class="quick-rate" catchtap="onQuickRate">
+      <text class="rate-label">评分</text>
+      <text class="rate-icon">⭐</text>
+    </view>
+    <view wx:else class="rating-area">
+      <text class="tag tag-unrated">待评分</text>
+    </view>
+  </view>
+
+  <!-- Delete btn (top-right, absolute) -->
+  <view class="delete-btn" catchtap="onDelete">
+    <text>✕</text>
+  </view>
+</view>

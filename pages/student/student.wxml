@@ -1,0 +1,64 @@
+<view class="page">
+  <!-- Role bar -->
+  <view class="role-bar">
+    <text class="role-badge">{{isTeacher ? '👩‍🏫 老师' : '🎒 学生'}}</text>
+    <text class="logout-btn" bindtap="logout">切换身份</text>
+  </view>
+
+  <block wx:if="{{student}}">
+    <!-- Profile header -->
+    <view class="card profile-header">
+      <text class="student-mascot">{{student.avatarEmoji || '🎵'}}</text>
+      <view class="avatar-circle" style="background:{{student.avatarColor || '#FFD5C2'}};width:140rpx;height:140rpx;font-size:60rpx;border:4rpx solid #D8CCB4;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6rpx 20rpx rgba(120,100,60,0.12);">
+        <text>{{student.avatarEmoji || '🎵'}}</text>
+      </view>
+      <text class="student-name">{{student.name}}</text>
+    </view>
+
+    <!-- Stats -->
+    <view class="stats-row" wx:if="{{stats}}">
+      <view class="stat-item">
+        <text class="stat-num text-primary">{{stats.totalHomeworks}}</text>
+        <text class="stat-label">作业数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-star">{{stats.averageRating || '-'}}</text>
+        <text class="stat-label">平均分</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num text-accent">{{stats.perfectScores}}</text>
+        <text class="stat-label">满分</text>
+      </view>
+    </view>
+
+    <!-- Submit button (only for students) -->
+    <button wx:if="{{!isTeacher}}" class="btn-primary full-width" bindtap="goSubmit">
+      📹 提交新作业
+    </button>
+
+    <!-- Homework list -->
+    <view class="section-title mt-32 mb-16">
+      作业列表 <text class="count">({{homeworks.length}}个)</text>
+    </view>
+
+    <view wx:if="{{homeworks.length === 0}}" class="empty-state">
+      <text class="icon">📝</text>
+      <text class="title">暂无作业</text>
+      <text class="desc">{{isTeacher ? '等待学生提交作业' : '点击上方按钮提交第一个作业吧！'}}</text>
+    </view>
+
+    <homework-card
+      wx:for="{{homeworks}}"
+      wx:key="id"
+      homework="{{item}}"
+      student="{{item._student}}"
+      bind:tap="onHomeworkTap"
+      bind:quickrate="onHomeworkQuickRate"
+      bind:delete="onHomeworkDelete"
+    />
+  </block>
+
+  <view wx:else class="empty-state">
+    <text>加载中...</text>
+  </view>
+</view>
